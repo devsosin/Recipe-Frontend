@@ -1,0 +1,91 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=390"><style>
+:root{--gd:#2f6b2a;--lime:#7ff518;--soft:#e8f1df;--bg:#f6f5f0;--raised:#ebe9df;--line:rgba(29,34,27,.09);--line2:rgba(29,34,27,.18);--tx:#1d221b;--tx2:#4d554a;--tx3:#667061;--warn:#7a4f00;--warnbg:#fbf3df;--on2:#dcebd6}
+*{box-sizing:border-box;margin:0}
+body{width:390px;height:844px;overflow:hidden;position:relative;background:#fff;color:var(--tx);font:400 15px/1.5 Pretendard,"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+b{font-weight:700}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.i.s{width:16px;height:16px}.i.st{width:14px;height:14px;fill:currentColor;stroke-width:1;color:#c28a12}.i.st.off{color:#d4d1c3}
+.row{display:flex;gap:12px;align-items:center}.fl{flex:1;min-width:0}.sp{justify-content:space-between}
+.m3{color:var(--tx3);font-size:13px;line-height:20px}
+h2{font-size:18px;line-height:26px;font-weight:700}
+/* green field */
+.field{position:absolute;inset:0 0 auto;overflow:hidden;color:#fff;z-index:1}
+.field::before{content:"";position:absolute;left:-95px;right:-95px;bottom:0;height:700px;background:var(--gd);border-radius:0 0 50% 50%/0 0 56px 56px}
+.field>*{position:absolute}
+.field .big{left:20px;font-size:40px;line-height:48px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.field .sub{left:20px;font-size:13px;line-height:20px;color:var(--on2)}
+.fb{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.fb.t{width:auto;padding:0 12px;font-size:13px;font-weight:700}
+.sw{left:20px;right:20px;top:12px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);padding:4px;display:flex}
+.sw div{flex:1;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:#fff}
+.sw .on{background:#fff;color:var(--gd)}
+.cnt{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--lime);color:var(--gd);font-size:12px;line-height:20px;text-align:center;font-weight:800}.sw .on .cnt{background:var(--gd);color:var(--lime)}
+.ttl{left:20px;top:20px;font-size:17px;line-height:24px;font-weight:700}
+.av{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:15px;font-weight:700;color:#fff}
+.cartb{position:absolute;width:40px;height:40px;display:grid;place-items:center;color:#fff}.cartb .i{width:24px;height:24px}
+.bdg{position:absolute;top:0;right:-4px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--lime);color:var(--gd);font-size:12px;line-height:20px;font-weight:800;text-align:center;box-shadow:0 0 0 2px var(--gd)}
+.chipf{height:36px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;font-size:13px;font-weight:500;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);white-space:nowrap}.chipf.on{background:#fff;color:var(--gd);font-weight:700;box-shadow:none}
+.srch{left:20px;right:20px;height:48px;border-radius:12px;background:#fff;color:var(--tx3);display:flex;align-items:center;gap:8px;padding:0 16px;font-size:15px}
+.mc{position:absolute;left:12px;right:12px;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(27,36,25,.14);z-index:2}
+/* nav (unslop style) */
+.nav{position:absolute;bottom:0;left:0;right:0;height:72px;border-top:1px solid var(--line);background:#fff;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:12px;font-weight:500;color:var(--tx3);z-index:6}
+.nav>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav .ic{width:56px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.nav .on{color:var(--tx);font-weight:700}.nav .on .ic{background:var(--soft);color:var(--gd)}
+.nav .plus{margin-top:-24px}.nav .plus b{width:52px;height:52px;border-radius:50%;background:var(--gd);color:var(--lime);display:grid;place-items:center;box-shadow:0 2px 8px rgba(29,34,27,.2)}.nav .plus b .i{width:24px;height:24px;stroke-width:2}.nav .plus span{color:var(--tx2)}
+/* images: rounded rectangles r12, no rim */
+.ph{flex:none;width:72px;height:72px;border-radius:12px;background:#e6ecdd;color:#7d9672;display:grid;place-items:center}.ph .i{width:24px;height:24px}
+.ph.s{width:56px;height:56px}.ph.xs{width:40px;height:40px;border-radius:10px}.ph.xs .i{width:20px;height:20px}
+.gp{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--gd);white-space:nowrap}
+.gp.S{background:var(--gd);color:var(--lime)}.gp.B{background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--tx2);font-weight:500}
+/* buttons r12 */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;background:var(--gd);color:#fff;font-weight:700;font-size:15px}.btn .i{color:var(--lime)}
+.btn.s{background:#fff;box-shadow:inset 0 0 0 1px var(--line2);color:var(--tx);font-weight:500;height:48px}.btn.s .i{color:var(--tx2)}
+.tbtn{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 12px;font-size:13px;font-weight:500;color:var(--tx2)}.tbtn.d{color:#b42318}.tbtn.g{color:var(--gd);font-weight:700}
+.sq{width:40px;height:40px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);background:#fff;display:grid;place-items:center;color:var(--tx);flex:none}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);background:#fff;font-size:13px;font-weight:500;color:var(--tx2);white-space:nowrap}.chip.on{background:var(--gd);box-shadow:none;color:#fff;font-weight:700}
+.cb{width:24px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line2);background:#fff;flex:none;display:grid;place-items:center}.cb.on{background:var(--gd);color:var(--lime);box-shadow:none}.cb .i{width:16px;height:16px;stroke-width:2.5}
+.rd{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line2);flex:none;display:grid;place-items:center;background:#fff}.rd.on{background:var(--gd);color:var(--lime);box-shadow:none}.rd .i{width:16px;height:16px;stroke-width:2.5}
+.in{height:48px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);background:#fff;padding:0 16px;display:flex;align-items:center;gap:8px;color:var(--tx3)}
+.hint{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:20px;color:var(--warn)}.hint .i{width:16px;height:16px;margin-top:2px}
+.hl{height:1px;background:var(--line)}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:#fff;border-top:1px solid var(--line);z-index:6}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:12px 20px 28px;z-index:9}.scrim{position:absolute;inset:0;background:rgba(29,34,27,.4);z-index:8}
+.hdl{width:36px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 16px}
+.topbar{height:56px;display:flex;align-items:center;padding:0 12px 0 8px;font-size:17px;font-weight:700}.topbar .bk{width:40px;height:40px;display:grid;place-items:center}.topbar .t{flex:1;padding-left:4px}
+.scroll{position:absolute;left:0;right:0;bottom:84px;overflow:hidden}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr)}.cal .w{height:32px;display:grid;place-items:center;font-size:13px;color:var(--tx3)}
+.cal .c{height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:2px;font-size:15px}
+.cal .c b{width:32px;height:32px;display:grid;place-items:center;font-weight:500;border-radius:10px}.cal .c.o{color:#b3b8ac}
+.calrows .wk{display:grid;grid-template-columns:repeat(7,1fr)}.calrows .wk+.wk{border-top:1px solid var(--line)}
+.cal .c.t b{color:var(--gd);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--gd)}.cal .c.sel b{background:var(--gd);color:var(--lime);font-weight:800;box-shadow:none}
+.dot{width:6px;height:6px;border-radius:3px;box-sizing:border-box;border:1.5px solid var(--gd)}.dot.d{background:var(--gd)}.dot.s{border-color:#a7ad9f}.dot.n{border-color:transparent}
+.leg{display:flex;gap:16px;padding:4px 8px 0;font-size:12px;line-height:24px;color:var(--tx3)}.leg span{display:inline-flex;align-items:center;gap:4px}
+.dayp{position:absolute;left:20px;right:20px;z-index:2}
+.dn{font-size:40px;line-height:44px;font-weight:800;color:var(--gd);letter-spacing:-.04em;width:56px;flex:none}
+.ttl2{font-size:22px;line-height:30px;font-weight:700}
+/* shopping */
+.sum{display:flex;padding:16px 0}.sum>div{flex:1;padding:0 20px}.sum>div+div{border-left:1px solid var(--line)}.sum small{font-size:13px;line-height:18px;color:var(--tx3);display:block}.sum b{font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.03em;display:block}.sum .g b{color:var(--gd)}
+.lh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 4px}
+.ir{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 0}.ir+.ir{border-top:1px solid var(--line)}
+.ir b.n{font-size:15px;line-height:22px;display:flex;align-items:center;gap:8px}
+.ir .m3 a{color:var(--gd);font-weight:700;display:inline-flex;align-items:center;gap:2px}
+.cp{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:10px;background:var(--soft);color:var(--gd);font-size:13px;font-weight:700;flex:none}.cp .i{width:16px;height:16px}
+.ir.ck b.n{color:var(--tx2);font-weight:500;text-decoration:line-through;text-decoration-thickness:1px}.ir.ck .m3{color:var(--tx2)}
+.ir .ad{color:var(--tx);font-weight:700}
+.bd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:6px;background:var(--soft);color:var(--gd);font-size:12px;font-weight:700}.bd.w{background:var(--warnbg);color:var(--warn)}
+.ban{display:flex;gap:8px;align-items:flex-start;background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px;font-size:13px;line-height:20px}.ban .i{width:16px;height:16px;margin-top:2px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.empty .ei{width:72px;height:72px;border-radius:12px;background:var(--soft);color:var(--gd);display:grid;place-items:center}.empty .ei .i{width:32px;height:32px}
+.empty h3{font-size:22px;line-height:30px}.empty p{font-size:13px;line-height:20px;color:var(--tx3)}
+/* list rows */
+.pr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px}.pr+.pr{margin-top:0}.pr.on{background:#eef5e9}.pr.on .nm{color:var(--gd)}
+.pr .nm{font-size:15px;line-height:22px;font-weight:700}.pr .mt{display:flex;gap:8px;align-items:center;margin-top:2px}
+.sec{font-size:13px;font-weight:500;color:var(--tx2);margin:20px 0 4px}
+.stp{display:flex;align-items:center;gap:16px}.stp b{font-size:22px;min-width:32px;text-align:center}
+.cand{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.cand b{font-size:15px}
+</style><body><section class="field" style="height:216px"><div class="sw"><div class="">캘린더</div><div class="on">장보기 <i class="cnt">10</i></div></div><div class="big" style="top:60px">다음 7일</div><div class="sub" style="top:108px">12/22 – 12/28 · 식단 4끼</div>
+    <div style="left:20px;top:140px;display:flex;gap:8px"><span class="chipf ">다음 식단까지</span><span class="chipf on">다음 7일</span><span class="chipf ">다음 14일</span></div></section>
+    <div class="mc sum" style="top:184px"><div class="g"><small>살 재료</small><b>10</b></div><div><small>이미 있어요</small><b>4</b></div><div><small>식단</small><b>4끼</b></div></div><div class="scroll" style="top:304px"><div style="padding:0 20px"><div class="lh"><h2>살 재료 10</h2><span class="m3">가나다순</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">계란</b><div class="m3">4개 · 계란말이</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">고추장</b><div class="m3">4큰술 · 2끼</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">김치</b><div class="m3">200g · 김치볶음밥</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">대파</b><div class="m3">2대 · 2끼</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">베이컨</b><div class="m3">50g · 크림 파스타</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">비빔밥 고명 모둠</b><div class="m3">1팩 · 비빔밥</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">생크림</b><div class="m3">150ml · 크림 파스타 · <a><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>대체 있음</a></div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">스파게티면</b><div class="m3">100g · 크림 파스타</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">시금치</b><div class="m3">1단 · 시금치나물</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div><div class="ir "><span class="cb "></span><div class="fl"><b class="n">양파</b><div class="m3">2.5개 · 3끼</div></div><span class="cp"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>쿠팡</span></div></div></div><nav class="nav"><div class=""><span class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>홈</div><div class="on"><span class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>식단</div><div class="plus"><b><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></b><span>등록</span></div><div class=""><span class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>내 레시피</div><div class=""><span class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>MY</div></nav><div class="scrim"></div><div class="sheet"><div class="hdl"></div><div class="row sp"><h2>생크림 대체</h2><span class="sq"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div><div class="m3" style="margin-bottom:8px">크림 파스타 · 12/24 · 150ml</div>
+     <div class="cand"><span class="rd on"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div class="fl"><b>우유 + 버터</b><div class="m3">우유 120ml + 버터 15g · 조금 가벼운 맛</div></div></div><div class="cand"><span class="rd "></span><div class="fl"><b>두유</b><div class="m3">150ml · 고소하고 덜 느끼해요</div><div class="m3" style="color:var(--warn)">맛이 달라질 수 있어요</div></div></div>
+     <div class="btn" style="margin-top:12px">우유 + 버터로 바꾸기</div><div class="row" style="justify-content:center;height:44px;color:var(--tx2);font-size:13px">원래 재료 그대로 사기</div></div><script>document.querySelectorAll('.scroll').forEach(s=>{const lim=s.getBoundingClientRect().bottom;s.querySelectorAll('.ir,.lh,.ban').forEach(e=>{if(e.getBoundingClientRect().bottom>lim)e.style.visibility='hidden'})})</script></body></html>
