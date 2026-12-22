@@ -1,0 +1,92 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=390"><title>m2 홈 (muzli)</title>
+<!-- 색상: 시안 A (제안·확정 전). 참고 레퍼런스는 NOTES.md -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{--green:#2f6b2a;--lime:#7ff518;--tx:#1b2419;--tx2:#5a6656;--on2:#dcebd6;--soft:#e9f1e4;--rim:#b9ceb0;--line:#e1e7dd}
+*{box-sizing:border-box;margin:0}
+body{width:390px;height:844px;overflow:hidden;position:relative;background:#fff;color:var(--tx);font:400 14px/1.45 "Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+.i{width:22px;height:22px}.i.s{width:14px;height:14px}
+.meta{font-size:13px;color:var(--tx2)}
+.more{display:inline-flex;align-items:center;gap:2px;font-size:13px}
+h2{font-size:18px;line-height:26px;font-weight:700}
+
+/* 접시: 사진 자리. 테두리 점무늬 */
+.plate{--s:124px;width:var(--s);height:var(--s);flex:none;border-radius:50%;position:relative;background:radial-gradient(circle,var(--rim) 1.2px,transparent 1.5px) 0 0/6px 6px,#f5f8f2;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--rim)}
+.plate::before{content:"";position:absolute;inset:11%;border-radius:50%;background:var(--soft)}
+.plate svg{position:relative;width:24%;height:24%;color:#7d9672;stroke-width:1.5}
+
+/* 초록 면: 헤더 + 최근 요리 기록 */
+.field{position:absolute;inset:0 0 auto;height:256px;overflow:hidden;color:#fff}
+.field::before{content:"";position:absolute;left:-95px;right:-95px;bottom:0;height:600px;background:var(--green);border-radius:0 0 50% 50%/0 0 72px 72px}
+.field>*{position:absolute}
+.brand{left:20px;top:14px;font-size:21px;line-height:28px;font-weight:800}
+.bell{right:20px;top:17px}
+.lbl{left:20px;top:64px;font-size:13px;color:var(--on2)}
+.all{right:20px;top:64px;color:var(--on2)}
+.rec{left:20px;top:92px}
+.rec b{display:block;font-size:34px;line-height:44px;font-weight:800;letter-spacing:-.02em}
+.rec .l{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;color:var(--on2)}
+.stars{display:flex;gap:1px;color:var(--lime)}.stars svg{width:15px;height:15px;fill:currentColor;stroke:none}.stars .off{color:#6c9967}
+.field .plate{--s:146px;right:-30px;top:92px}
+
+/* 링크로 레시피 만들기: 곡선 경계에 걸친 카드 */
+.imp{position:absolute;left:20px;right:20px;top:216px;height:76px;padding:0 14px 0 18px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(27,36,25,.14)}
+.imp b{font-size:16px}
+.btn{height:44px;padding:0 18px;border-radius:22px;background:var(--green);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center}
+
+.rh{position:absolute;left:20px;right:20px;top:312px;display:flex;justify-content:space-between;align-items:center}
+.rail{position:absolute;left:20px;right:0;top:348px;display:flex;gap:14px;overflow:hidden}
+.dish{width:124px;flex:none;text-align:center}.dish b{display:block;margin-top:6px;font-size:15px;line-height:22px}
+.gr{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:10px;font-weight:700;background:var(--soft);color:var(--green)}
+.gr.S{background:var(--green);color:#fff}.gr.S i{color:var(--lime)}.gr i{font-style:normal}
+
+.rank{position:absolute;left:20px;right:20px;top:534px}
+.rk{display:flex;align-items:center;height:88px}.rk+.rk{border-top:1px solid var(--line)}
+.rk .n{width:34px;font-size:40px;line-height:1;font-weight:800;color:var(--green);letter-spacing:-.04em}
+.rk .plate{--s:66px;margin-right:14px}.rk .plate svg{width:30%;height:30%}
+.rk b{font-size:16px;line-height:22px}.rk .g{display:flex;align-items:center;gap:6px;margin:1px 0}
+
+.nav{position:absolute;inset:auto 0 0;height:72px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);font-size:12px;line-height:16px;color:var(--tx2)}
+.nav>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;position:relative}
+.nav .on{color:var(--green);font-weight:700}.nav .on .i{fill:currentColor}.nav .on::after{content:"";position:absolute;bottom:7px;width:5px;height:5px;border-radius:50%;background:var(--green)}
+.nav .plus{padding:0;color:var(--tx);font-weight:700}.nav .plus span{width:56px;height:56px;margin-top:-22px;border-radius:50%;background:var(--green);color:var(--lime);display:grid;place-items:center;box-shadow:0 0 0 5px #fff}.nav .plus svg{width:26px;height:26px;stroke-width:2.25}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="bowl" viewBox="0 0 24 24"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9ZM7 21h10M19.5 12 22 6M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.200 6.900L12 17.800 5.800 21.100 7 14.200 2 9.300l6.900-1z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<section class="field">
+  <div class="brand">요리담</div>
+  <svg class="i bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+  <div class="lbl">최근 요리 기록</div>
+  <div class="all more">전체<svg class="i s"><use href="#chev"/></svg></div>
+  <div class="plate"><svg><use href="#bowl"/></svg></div>
+  <div class="rec"><b>된장찌개</b>
+    <div class="l">12/20 · <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg class="off"><use href="#star"/></svg></span></div>
+    <div class="l">“두부 더 넣기”</div></div>
+</section>
+
+<section class="imp"><div><b>링크로 레시피 만들기</b><div class="meta">YouTube · 만개의레시피 · Instagram</div></div><div class="btn">AI 등록</div></section>
+
+<div class="rh"><h2>오늘의 추천</h2><span class="meta">더 보기</span></div>
+<section class="rail">
+  <div class="dish"><div class="plate"><svg><use href="#bowl"/></svg></div><b>김치볶음밥</b><span class="gr S">등급 <i>S</i></span></div>
+  <div class="dish"><div class="plate"><svg><use href="#bowl"/></svg></div><b>비빔밥</b><span class="gr">등급 <i>A</i></span></div>
+  <div class="dish"><div class="plate"><svg><use href="#bowl"/></svg></div><b>제육볶음</b><span class="gr">등급 <i>A</i></span></div>
+</section>
+
+<section class="rank"><h2>이번 주 인기 랭킹</h2>
+  <div class="rk"><div class="n">1</div><div class="plate"><svg><use href="#bowl"/></svg></div><div><b>김치볶음밥</b><div class="g"><span class="gr S">등급 <i>S</i></span><span class="meta">간단 · 20분</span></div><div class="meta">조회 300 · 추천 200 · 조리 150</div></div></div>
+  <div class="rk"><div class="n">2</div><div class="plate"><svg><use href="#bowl"/></svg></div><div><b>비빔밥</b><div class="g"><span class="gr">등급 <i>A</i></span><span class="meta">메인 · 35분</span></div><div class="meta">조회 300 · 추천 200 · 조리 150</div></div></div>
+</section>
+
+<nav class="nav">
+  <div class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>홈</div>
+  <div><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>탐색</div>
+  <div class="plus"><span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></span>등록</div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>내 레시피</div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>MY</div>
+</nav></html>
