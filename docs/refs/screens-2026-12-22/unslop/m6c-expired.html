@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><meta charset=utf-8><meta name=viewport content="width=390"><!-- 색상: 시안 A (제안·확정 전) --><style>:root{--p:#2f6b2a;--pt:#ffffff;--pa:#7ff518;--acc:#7ff518;--acct:#19210f;--soft:#e8f1df;--chipb:#2f6b2a;
+--gd:#2f6b2a;--lime:#7ff518;--bg:#f6f5f0;--card:#fff;--raised:#ebe9df;--line:rgba(29,34,27,.09);--line2:rgba(29,34,27,.18);
+--tx:#1d221b;--tx2:#4d554a;--tx3:#667061;--warn:#7a4f00;--warnbg:#fbf3df;--err:#b42318;--errbg:#fdeceb;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+body{width:390px;height:844px;overflow:hidden;position:relative;background:var(--bg);color:var(--tx);font:400 15px/1.5 Pretendard,"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+b{font-weight:700}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.i.s{width:16px;height:16px;vertical-align:-3px}.i.xl{width:40px;height:40px}.i.fill{fill:currentColor}.i.off{color:#d4d1c3}
+.stars{display:inline-flex;gap:2px;color:#c28a12;vertical-align:-3px}.stars .i{width:14px;height:14px;fill:currentColor;stroke-width:1}.stars.lg{gap:8px}.stars.lg .i{width:32px;height:32px}
+.hd{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;color:var(--tx)}
+.hd .brand{font-size:22px;letter-spacing:-.01em;color:var(--gd)}
+.hd .r{font-size:14px;font-weight:500;color:var(--gd);display:inline-flex;align-items:center;gap:4px}.hd .r .i{color:var(--tx2)}
+.pg{padding:16px 20px;overflow:hidden;height:724px}
+.nav{position:absolute;bottom:0;left:0;right:0;height:72px;border-top:1px solid var(--line);background:var(--card);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:12px;font-weight:500;color:var(--tx3)}
+.nav>div{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.nav .ic{width:56px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.nav .on{color:var(--tx);font-weight:700}.nav .on .ic{background:var(--soft);color:var(--gd)}
+.nav .plus{margin-top:-24px}.nav .plus b{width:52px;height:52px;border-radius:50%;background:var(--p);color:var(--pa);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(29,34,27,.2)}.nav .plus b .i{width:24px;height:24px;stroke-width:2}
+.nav .plus span{color:var(--tx2);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font-size:13px;font-weight:500;margin-right:8px;color:var(--tx2);white-space:nowrap;transition:background-color .15s var(--ease)}
+.chip.on{background:var(--p);border-color:var(--p);color:var(--pt);font-weight:700}
+.card{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:8px}
+.card.row{padding:12px 16px}.card.row:has(.th){padding:8px 16px 8px 8px}
+.ph{background:#e6ecdd;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#8a9a7c}.ph .i{width:24px;height:24px}
+.th{width:72px;height:72px;flex:none;border-radius:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:var(--p);color:var(--pt);font-weight:700;font-size:15px;transition:background-color .15s var(--ease)}
+.btn.s{background:var(--card);border:1px solid var(--line2);color:var(--tx);font-weight:500}
+.m{color:var(--tx3);font-size:13px}
+h1{font-size:22px;line-height:1.35;font-weight:700;text-wrap:balance}h1.t2{font-size:17px;line-height:1.4}
+h2{font-size:17px;line-height:1.4;font-weight:700;margin:24px 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:500;line-height:20px;padding:0 8px;border-radius:6px;background:var(--raised);color:var(--tx2)}
+.tag.w{background:var(--warnbg);color:var(--warn)}.tag.cnt{background:none;padding:0;margin-left:4px;color:var(--tx3)}
+.gr{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--tx2);vertical-align:1px}
+.gr b{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:var(--soft);color:var(--gd)}
+.gr.gS b{background:var(--gd);color:var(--lime)}
+.rk{font-style:normal;display:inline-block;width:20px;color:var(--gd)}
+.row{display:flex;gap:12px;align-items:center}.fl{flex:1;min-width:0}
+input,.in{width:100%;height:48px;border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:0 16px;font-size:15px;display:flex;align-items:center;color:var(--tx3)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;padding:16px 20px 28px}.scrim{position:absolute;inset:0;background:rgba(29,34,27,.4)}
+.seg{display:flex;background:var(--raised);border-radius:12px;padding:4px;margin-bottom:12px}.seg div{flex:1;text-align:center;padding:8px 0;font-size:14px;font-weight:500;border-radius:8px;color:var(--tx2)}.seg .on{background:var(--card);font-weight:700;color:var(--tx);box-shadow:0 1px 2px rgba(29,34,27,.08)}
+.bar{position:absolute;left:0;right:0;bottom:72px;padding:12px 20px;background:var(--card);border-top:1px solid var(--line)}
+.step{display:flex;gap:12px;margin:12px 0;line-height:1.6}.step b{width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--gd);display:flex;align-items:center;justify-content:center;flex:none;font-size:13px}
+.fr{display:flex;gap:8px;align-items:center;height:56px;padding:0 20px;border-bottom:1px solid var(--line)}
+.srch{flex:1;min-width:0;height:40px;border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:0 12px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--tx3);white-space:nowrap;overflow:hidden}
+.sel,.fbtn{flex:none;height:40px;border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:0 12px;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--tx)}.fbtn{gap:8px}
+.fbtn i{font-style:normal;background:var(--p);color:var(--pa);border-radius:9px;min-width:18px;height:18px;line-height:18px;text-align:center;font-size:12px;font-weight:700}
+.qc{display:flex;align-items:center;gap:8px;height:52px;padding:0 20px;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}.qc .chip{margin:0}.qc .dv{width:1px;height:16px;background:var(--line2);flex:none}
+.grp{font-size:13px;font-weight:500;color:var(--tx2);margin:20px 0 8px}.chips .chip{margin:0 8px 8px 0;height:40px}
+.hdl{width:36px;height:4px;border-radius:2px;background:var(--line2);margin:-4px auto 16px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line2)}
+.pb{height:8px;background:var(--gd);border-radius:4px;margin-top:8px;overflow:hidden}.pb i{display:block;height:8px;background:var(--lime);border-radius:4px}
+.pipe{display:flex;gap:12px;margin-top:12px;font-size:13px;color:var(--tx3)}.pipe span{display:inline-flex;align-items:center;gap:4px}.pipe .done{color:var(--gd)}.pipe .run{color:var(--tx);font-weight:700}
+.card>.row:last-child{border-bottom:0!important}</style><div class="hd"><span>내 레시피</span><span class="r">MY</span></div><div class="pg"><div class="card row"><div class="ph th"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/></svg></div><div class="fl"><b>김치볶음밥</b><div style="margin:4px 0"><span class="gr gS">등급 <b>S</b></span> <span class="m">내 레시피 · 20분</span></div><div class="m">조회 300 · 추천 200 · 조리 150</div></div></div><div class="card row"><div class="ph th"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/></svg></div><div class="fl"><b>제육볶음</b><div style="margin:4px 0"><span class="gr gA">등급 <b>A</b></span> <span class="m">내 레시피 · 30분</span></div><div class="m">조회 300 · 추천 200 · 조리 150</div></div></div></div><div class="scrim"></div><div class="sheet"><h1 class="t2">로그인이 만료됐어요</h1><p class="m" style="margin:8px 0 20px">보안을 위해 다시 로그인해 주세요. 작성 중이던 내용은 유지돼요.</p><div class="btn">다시 로그인</div><div class="btn s" style="margin-top:12px">나중에</div></div>
