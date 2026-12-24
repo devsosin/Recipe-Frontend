@@ -67,5 +67,5 @@ Follow existing repository conventions.
 - E2E: `pnpm test:e2e`
 - Build: `pnpm build`
 
-Use commands defined in `package.json`. Run relevant checks for each change.
+Use commands defined in `package.json`. While working, check only what changed (`pnpm vitest related --run <changed files>`, `pnpm typecheck`, one E2E spec file); run the full checks once, on the commit to push.
 ---
